@@ -92,3 +92,9 @@ form input[type="submit"]:hover {
         margin-bottom: 10px;
     }
 }
+
+#weather-data .icon {
+  font-size: 64px;
+  line-height: 1.2;
+  text-align: center;
+}
