@@ -1,38 +1,49 @@
+
 const startEl = document.getElementById("start");
 const stopEl = document.getElementById("stop");
 const resetEl = document.getElementById("reset");
 const timerEl = document.getElementById("timer");
 
-let interval;
+let interval = null;
 let timeLeft = 1500;
 
 function updateTimer() {
-  let minutes = Math.floor(timeLeft / 60);
-  let seconds = timeLeft % 60;
-  let formattedTime = `${minutes.toString().padStart(2, "0")}:${seconds
+  const minutes = Math.floor(timeLeft / 60);
+  const seconds = timeLeft % 60;
+
+  const formattedTime = `${minutes
+    .toString()
+    .padStart(2, "0")}:${seconds
     .toString()
     .padStart(2, "0")}`;
 
-  timerEl.innerHTML = formattedTime;
+  timerEl.textContent = formattedTime;
 }
 
 function startTimer() {
+  // Prevent multiple intervals from running.
+  if (interval !== null) return;
+
   interval = setInterval(() => {
     timeLeft--;
     updateTimer();
-    if (timeLeft === 0) {
-      clearInterval(interval);
+
+    if (timeLeft <= 0) {
+      stopTimer();
       alert("Time's up!");
       timeLeft = 1500;
       updateTimer();
     }
   }, 1000);
 }
+
 function stopTimer() {
   clearInterval(interval);
+  interval = null;
 }
+
 function resetTimer() {
-  clearInterval(interval);
+  stopTimer();
   timeLeft = 1500;
   updateTimer();
 }
